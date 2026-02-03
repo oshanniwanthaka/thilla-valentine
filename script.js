@@ -1,4 +1,5 @@
 // Elements
+const bgMusic = document.getElementById("bg-music");
 const envelope = document.getElementById("envelope-container");
 const letter = document.getElementById("letter-container");
 const noBtn = document.querySelector(".no-btn");
@@ -15,10 +16,14 @@ envelope.addEventListener("click", () => {
     envelope.style.display = "none";
     letter.style.display = "flex";
 
-    setTimeout( () => {
+    bgMusic.volume = 0.4;
+    bgMusic.play().catch(() => {});
+
+    setTimeout(() => {
         document.querySelector(".letter-window").classList.add("open");
-    },50);
+    }, 50);
 });
+
 
 // Logic to move the NO btn
 
